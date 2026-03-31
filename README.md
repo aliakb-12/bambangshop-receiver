@@ -93,4 +93,12 @@ Rust tidak memungkinkan mutasi langsung pada static variable seperti di Java kar
 
 
 #### Reflection Subscriber-2
+PERTANYAAN 1: Have you explored things outside of the steps in the tutorial, for example: src/lib.rs?
+Belum, karena saya masih beradaptasi dengan rust dan fokus mengikuti langkah-langkah tutorial secara berurutan. Rust memiliki syntax dan konsep yang cukup kompleks dibanding bahasa lain, jadi saya prioritaskan memahami kode yang sudah diberikan di tutorial dengan baik terlebih dahulu sebelum mengeksplorasi file-file tambahan yang mungkin akan menambah kebingunan.
 
+PERTANYAAN 2:
+How about spawning more than one instance of Main app, will it still be easy enough to add to the system?
+Observer pattern memudahkan penambahan subscriber baru karena Publisher (Main app) tidak perlu tahu detail setiap Subscriber, kita hanya perlu membuat instance Receiver baru dengan .env file berbeda dan jalankan cargo run, tanpa mengubah kode Publisher. Namun, jika spawn lebih dari satu instance Main app, sistem akan bermasalah karena setiap instance memiliki database terpisah dan tidak tersinkronisasi, sehingga Receiver yang subscribe ke instance pertama tidak akan menerima notifikasi dari instance kedua. Untuk membuat multiple Main app instances bekerja dengan baik, kita perlu menggunakan shared database (seperti PostgreSQL).
+
+PERTANYAAN 3: Have you tried to make your own Tests, or enhance documentation on your Postman collection? 
+Ya, saya telah membuat tests di Postman collection dan sangat berguna. Dengan tests, saya bisa otomatis mengecek apakah setiap endpoint mengembalikan response yang benar (status code, format JSON, data yang tepat) tanpa perlu manual checking setiap kali, sehingga debugging jadi lebih cepat
