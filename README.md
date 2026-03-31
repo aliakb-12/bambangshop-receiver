@@ -85,5 +85,11 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+PERTANYAAN 1: Explain why it is necessary for this case, and explain why we do not use Mutex<> instead?
+RwLock<> dipilih karena operasi pembacaan (membaca notifikasi) jauh lebih sering daripada operasi penulisan (menambah notifikasi), sehingga RwLock<> memungkinkan banyak pembaca mengakses data secara bersamaan tanpa saling menunggu. Sebaliknya, Mutex<> hanya memungkinkan satu thread untuk mengakses data pada satu waktu, baik untuk membaca maupun menulis, yang akan membuat aplikasi lebih lambat ketika ada banyak permintaan pembacaan secara bersamaan. Jadi RwLock<> lebih cocok untuk kasus ini karena meningkatkan performa aplikasi dengan memungkinkan pembacaan paralel.
+
+PERTANYAAN 2: Compared to Java where we can mutate the content of a static variable via a static function, why did not Rust allow us to do so?
+Rust tidak memungkinkan mutasi langsung pada static variable seperti di Java karena Rust memiliki strict memory safety rules yang mencegah data races dan undefined behavior. Di Java, static variable dapat dimutasi secara langsung dari static function tanpa pembatasan, tetapi ini dapat menyebabkan race condition ketika multiple threads mengakses dan memodifikasi data yang sama secara bersamaan. Rust mengharuskan kita menggunakan lazy_static dengan RwLock<> atau Mutex<> karena Rust perlu memastikan bahwa akses ke static variable yang mutable harus aman dan terkoordinasi dengan baik, sehingga hanya satu thread yang dapat memodifikasi data pada satu waktu atau multiple threads dapat membaca bersamaan tanpa konflik. Dengan cara ini, Rust mencegah data races dan memory safety issues sejak compile-time, bukan runtime seperti di Java.
+
 
 #### Reflection Subscriber-2
